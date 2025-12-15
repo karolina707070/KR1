@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление списком задач</title>
+</head>
+<body>
+<form method="get">
+    <select name="completed">
+        <option value="выполненная" {% if completed_filter == 'выполненная' %} selected {% endif %}>выполненная</option>
+        <option value="невыполненная" {% if completed_filter == 'невыполненная' %} selected {% endif %}>невыполненная</option>
+    </select>
+
+    <button type="submit">Применить</button>
+    {% if completed_filter %}
+    <a href="/">Сброс</a>
+    {% endif %}
+</form>
+{% for t in task %}
+
+<h1>{{t.name}}</h1>
+<p>описание: {{t.description}}</p>
+<p>статус: {{t.completed.name}}</p>
+<p>приоритет: {{t.priority.type}}</p>
+
+{% endfor %}
+</body>
+</html>
